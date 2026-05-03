@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estación Paraíso — Carta</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#c9a66b;--gold-light:#e2c896;--gold-dark:#a07840;
+  --cream:#f7f2e8;--dark:#0d0b08;--charcoal:#1a1612;
+  --warm-gray:#3a3028;--text-light:rgba(247,242,232,0.85);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--dark);color:var(--cream);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");opacity:.035;pointer-events:none;z-index:9999}
+
+/* ── HERO ── */
+#vista-hero{height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;background:var(--dark)}
+#vista-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 70%,rgba(201,166,107,.18) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 20% 20%,rgba(201,166,107,.08) 0%,transparent 60%),linear-gradient(160deg,#0d0b08 0%,#1a1208 50%,#0d0b08 100%)}
+#vista-hero::after{content:'';position:absolute;width:600px;height:600px;border:1px solid rgba(201,166,107,.12);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse-ring 4s ease-in-out infinite}
+@keyframes pulse-ring{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.5}50%{transform:translate(-50%,-50%) scale(1.06);opacity:1}}
+.hero-ornament{position:absolute;width:700px;height:700px;border:1px solid rgba(201,166,107,.06);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-content{position:relative;z-index:2;opacity:0;animation:hero-in 1.4s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes hero-in{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{font-weight:200;font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;opacity:0;animation:hero-in 1s .3s forwards}
+.hero-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(56px,10vw,110px);line-height:.9;letter-spacing:-1px;margin-bottom:8px;color:var(--cream)}
+.hero-title em{font-style:italic;color:var(--gold-light);display:block}
+.hero-subtitle{font-weight:200;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--text-light);margin-top:20px;margin-bottom:52px;opacity:0;animation:hero-in 1s .6s forwards}
+.btn-explorar{display:inline-flex;align-items:center;gap:14px;padding:18px 44px;background:transparent;border:1px solid rgba(201,166,107,.6);color:var(--gold);font-family:'Jost',sans-serif;font-weight:300;font-size:12px;letter-spacing:4px;text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden;transition:color .4s,border-color .4s;opacity:0;animation:hero-in 1s .9s forwards}
+.btn-explorar::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.76,0,.24,1)}
+.btn-explorar:hover::before{transform:scaleX(1)}
+.btn-explorar:hover{color:var(--dark);border-color:var(--gold)}
+.btn-explorar span,.btn-explorar svg{position:relative;z-index:1}
+.hero-scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(201,166,107,.4);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:hero-in 1s 1.4s forwards}
+.hero-scroll-hint::after{content:'';width:1px;height:40px;background:linear-gradient(to bottom,rgba(201,166,107,.4),transparent);animation:scroll-line 2s ease-in-out infinite}
+@keyframes scroll-line{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ── CATEGORÍAS ── */
+#vista-categorias{display:none;min-height:100dvh;background:var(--charcoal)}
+.cat-header{padding:70px 40px 0;text-align:center;position:relative}
+.back-btn{position:absolute;top:28px;left:28px;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(201,166,107,.6);cursor:pointer;border:none;background:none;font-family:'Jost',sans-serif;font-weight:300;transition:color .3s;padding:10px 0}
+.back-btn:hover{color:var(--gold)}
+.cat-label{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:300}
+.cat-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,6vw,64px);font-weight:300;color:var(--cream);line-height:1;margin-bottom:12px}
+.cat-title em{font-style:italic;color:var(--gold-light)}
+.cat-divider{width:60px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:20px auto 50px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;max-width:1200px;margin:0 auto;padding:0 28px 60px}
+.cat-card{position:relative;height:200px;border-radius:6px;overflow:hidden;cursor:pointer;border:1px solid rgba(201,166,107,.08);transition:border-color .4s}
+.cat-card:hover{border-color:rgba(201,166,107,.4)}
+.cat-card-bg{position:absolute;inset:0;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+.cat-card:hover .cat-card-bg{transform:scale(1.07)}
+.cat-card-glow{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+.cat-card:hover .cat-card-glow{opacity:1}
+.cat-card-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 65%)}
+.cat-card-icon{font-size:32px;margin-bottom:10px;display:block;transition:transform .3s}
+.cat-card:hover .cat-card-icon{transform:translateY(-3px)}
+.cat-card-name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:var(--cream);line-height:1;margin-bottom:5px}
+.cat-card-count{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:300}
+.cat-card-arrow{position:absolute;top:20px;right:20px;width:34px;height:34px;border:1px solid rgba(201,166,107,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:14px;transition:all .3s;transform:rotate(-45deg)}
+.cat-card:hover .cat-card-arrow{background:var(--gold);color:var(--dark);border-color:var(--gold);transform:rotate(0)}
+
+/* Gradientes por categoría */
+.cat-card[data-cat="desayunos"] .cat-card-bg{background:linear-gradient(135deg,#2d1f0a,#4a2f10,#1a1208)}
+.cat-card[data-cat="desayunos"] .cat-card-glow{background:radial-gradient(ellipse at 50% 100%,rgba(201,166,107,.25) 0%,transparent 70%)}
+.cat-card[data-cat="parrilla"] .cat-card-bg{background:linear-gradient(135deg,#1a0808,#3d1010,#0d0604)}
+.cat-card[data-cat="parrilla"] .cat-card-glow{background:radial-gradient(ellipse at 50% 100%,rgba(220,80,40,.22) 0%,transparent 70%)}
+.cat-card[data-cat="tipicos"] .cat-card-bg{background:linear-gradient(135deg,#1a120a,#3d2a10,#0d0804)}
+.cat-card[data-cat="tipicos"] .cat-card-glow{background:radial-gradient(ellipse at 50% 100%,rgba(201,140,50,.22) 0%,transparent 70%)}
+.cat-card[data-cat="pescados"] .cat-card-bg{background:linear-gradient(135deg,#080d1a,#10183d,#04060d)}
+.cat-card[data-cat="pescados"] .cat-card-glow{background:radial-gradient(ellipse at 50% 100%,rgba(60,120,220,.22) 0%,transparent 70%)}
+.cat-card[data-cat="entradas"] .cat-card-bg{background:linear-gradient(135deg,#0a1a0d,#15301a,#061009)}
+.cat-card[data-cat="entradas"] .cat-card-glow{background:radial-gradient(ellipse at 50% 100%,rgba(80,180,100,.2) 0%,transparent 70%)}
+.cat-card[data-cat="compartir"] .cat-card-bg{background:linear-gradient(135deg,#14100a,#2e2214,#0a0806)}
+.cat-card[data-cat="compartir"] .cat-card-glow{background:radial-gradient(ellipse at 50% 100%,rgba(220,180,80,.22) 0%,transparent 70%)}
+.cat-card[data-cat="sopas"] .cat-card-bg{background:linear-gradient(135deg,#180e06,#361e0c,#0c0703)}
+.cat-card[data-cat="sopas"] .cat-card-glow{background:radial-gradient(ellipse at 50% 100%,rgba(210,140,60,.22) 0%,transparent 70%)}
+.cat-card[data-cat="sudados"] .cat-card-bg{background:linear-gradient(135deg,#100a18,#241430,#080610)}
+.cat-card[data-cat="sudados"] .cat-card-glow{background:radial-gradient(ellipse at 50% 100%,rgba(160,100,220,.22) 0%,transparent 70%)}
+.cat-card[data-cat="acompañamientos"] .cat-card-bg{background:linear-gradient(135deg,#0d1408,#1e2c10,#060a04)}
+.cat-card[data-cat="acompañamientos"] .cat-card-glow{background:radial-gradient(ellipse at 50% 100%,rgba(100,180,60,.2) 0%,transparent 70%)}
+.cat-card[data-cat="infantil"] .cat-card-bg{background:linear-gradient(135deg,#0a1020,#182040,#050810)}
+.cat-card[data-cat="infantil"] .cat-card-glow{background:radial-gradient(ellipse at 50% 100%,rgba(80,140,240,.22) 0%,transparent 70%)}
+.cat-card[data-cat="bebidasCalientes"] .cat-card-bg{background:linear-gradient(135deg,#1a0d06,#3d1e08,#0d0804)}
+.cat-card[data-cat="bebidasCalientes"] .cat-card-glow{background:radial-gradient(ellipse at 50% 100%,rgba(200,100,30,.24) 0%,transparent 70%)}
+.cat-card[data-cat="bebidas"] .cat-card-bg{background:linear-gradient(135deg,#0d0a1a,#1e1530,#060408)}
+.cat-card[data-cat="bebidas"] .cat-card-glow{background:radial-gradient(ellipse at 50% 100%,rgba(140,80,200,.22) 0%,transparent 70%)}
+
+/* ── PLATOS ── */
+#vista-platos{display:none;min-height:100dvh;background:var(--cream);color:var(--dark)}
+.platos-header{background:var(--dark);padding:44px 40px 52px;text-align:center;position:relative}
+.platos-back{display:none}
+.platos-cat-label{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:300}
+.platos-title{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,7vw,80px);font-weight:300;color:var(--cream);line-height:1}
+.platos-divider{width:40px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:18px auto 0}
+.platos-body{padding:48px 28px 80px;max-width:1200px;margin:0 auto}
+.platos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px}
+.plato-card{background:white;border-radius:8px;overflow:hidden;box-shadow:0 2px 20px rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.05);transition:transform .4s cubic-bezier(.25,.46,.45,.94),box-shadow .4s;animation:card-in .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes card-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.plato-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.13)}
+.plato-img-wrap{height:200px;background:var(--warm-gray);position:relative;overflow:hidden}
+.plato-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.plato-card:hover .plato-img-wrap img{transform:scale(1.05)}
+.plato-placeholder{width:100%;height:100%;display:none;align-items:center;justify-content:center;font-size:56px;background:linear-gradient(135deg,#2a2018,#1a1208)}
+.plato-badge{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);color:var(--gold);font-size:10px;font-weight:500;letter-spacing:1px;padding:4px 12px;border-radius:20px;border:1px solid rgba(201,166,107,.3)}
+.plato-info{padding:20px 22px 22px}
+.plato-nombre{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:400;color:var(--dark);margin-bottom:7px;line-height:1.2}
+.plato-desc{font-size:12px;font-weight:300;color:#888;line-height:1.6;margin-bottom:16px}
+.plato-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(0,0,0,.06);padding-top:14px}
+.plato-precio{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:400;color:var(--gold-dark)}
+.plato-pedir{width:34px;height:34px;background:var(--dark);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px;cursor:pointer;border:none;transition:background .3s,transform .2s}
+.plato-pedir:hover{background:var(--gold);color:var(--dark);transform:scale(1.1)}
+
+/* animación de vistas */
+.vista-enter{animation:vista-in .55s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes vista-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── BOTÓN FLOTANTE ── */
+.fab{
+  position:fixed;
+  bottom:28px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 26px;
+  background:var(--dark);
+  border:1px solid rgba(201,166,107,.5);
+  border-radius:50px;
+  color:var(--gold);
+  font-family:'Jost',sans-serif;
+  font-size:11px;
+  font-weight:300;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 8px 32px rgba(0,0,0,.5),0 0 0 1px rgba(201,166,107,.1);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),
+             opacity .4s,
+             background .3s,
+             box-shadow .3s;
+  opacity:0;
+  pointer-events:none;
+  white-space:nowrap;
+  backdrop-filter:blur(12px);
+}
+.fab.visible{
+  transform:translateX(-50%) translateY(0);
+  opacity:1;
+  pointer-events:auto;
+}
+.fab:hover{
+  background:var(--gold);
+  color:var(--dark);
+  border-color:var(--gold);
+  box-shadow:0 12px 40px rgba(201,166,107,.25),0 0 0 1px var(--gold);
+}
+.fab:active{transform:translateX(-50%) scale(.96)}
+.fab svg{transition:transform .3s}
+.fab:hover svg{transform:translateX(-2px)}
+
+/* responsive */
+@media(max-width:600px){
+  .cat-grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 50px}
+  .cat-header{padding:62px 18px 0}
+  .cat-card{height:165px}
+  .platos-body{padding:28px 14px 60px}
+  .platos-grid{grid-template-columns:1fr}
+  .platos-header{padding:28px 18px 38px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ VISTA 1: HERO ══ -->
+<div id="vista-hero">
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Restaurante • Colombia</p>
+    <h1 class="hero-title">Estación<em>Paraíso</em></h1>
+    <p class="hero-subtitle">Cocina típica &nbsp;·&nbsp; Parrilla &nbsp;·&nbsp; Sabores únicos</p>
+    <button class="btn-explorar" onclick="irACategorias()">
+      <span>Explorar la Carta</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="hero-scroll-hint">menú</div>
+</div>
+
+<!-- ══ VISTA 2: CATEGORÍAS ══ -->
+<div id="vista-categorias">
+  <div class="cat-header">
+    <button class="back-btn" onclick="irAHero()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Inicio
+    </button>
+    <p class="cat-label">Nuestra Carta</p>
+    <h2 class="cat-title">¿Qué vas a <em>disfrutar</em> hoy?</h2>
+    <div class="cat-divider"></div>
+  </div>
+
+  <div class="cat-grid">
+    <div class="cat-card" data-cat="desayunos" onclick="irAPlatos('desayunos')">
+      <div class="cat-card-bg"></div><div class="cat-card-glow"></div>
+      <div class="cat-card-content"><span class="cat-card-icon">🍳</span><div class="cat-card-name">Desayunos</div><div class="cat-card-count">10 opciones</div></div>
+      <div class="cat-card-arrow">→</div>
+    </div>
+    <div class="cat-card" data-cat="parrilla" onclick="irAPlatos('parrilla')">
+      <div class="cat-card-bg"></div><div class="cat-card-glow"></div>
+      <div class="cat-card-content"><span class="cat-card-icon">🥩</span><div class="cat-card-name">Parrilla</div><div class="cat-card-count">7 opciones</div></div>
+      <div class="cat-card-arrow">→</div>
+    </div>
+    <div class="cat-card" data-cat="tipicos" onclick="irAPlatos('tipicos')">
+      <div class="cat-card-bg"></div><div class="cat-card-glow"></div>
+      <div class="cat-card-content"><span class="cat-card-icon">🍲</span><div class="cat-card-name">Platos Típicos</div><div class="cat-card-count">12 opciones</div></div>
+      <div class="cat-card-arrow">→</div>
+    </div>
+    <div class="cat-card" data-cat="pescados" onclick="irAPlatos('pescados')">
+      <div class="cat-card-bg"></div><div class="cat-card-glow"></div>
+      <div class="cat-card-content"><span class="cat-card-icon">🐟</span><div class="cat-card-name">Pescados</div><div class="cat-card-count">6 opciones</div></div>
+      <div class="cat-card-arrow">→</div>
+    </div>
+    <div class="cat-card" data-cat="entradas" onclick="irAPlatos('entradas')">
+      <div class="cat-card-bg"></div><div class="cat-card-glow"></div>
+      <div class="cat-card-content"><span class="cat-card-icon">🌮</span><div class="cat-card-name">Entradas</div><div class="cat-card-count">6 opciones</div></div>
+      <div class="cat-card-arrow">→</div>
+    </div>
+    <div class="cat-card" data-cat="compartir" onclick="irAPlatos('compartir')">
+      <div class="cat-card-bg"></div><div class="cat-card-glow"></div>
+      <div class="cat-card-content"><span class="cat-card-icon">🫂</span><div class="cat-card-name">Para Compartir</div><div class="cat-card-count">2 opciones</div></div>
+      <div class="cat-card-arrow">→</div>
+    </div>
+    <div class="cat-card" data-cat="sopas" onclick="irAPlatos('sopas')">
+      <div class="cat-card-bg"></div><div class="cat-card-glow"></div>
+      <div class="cat-card-content"><span class="cat-card-icon">🥣</span><div class="cat-card-name">Sopas</div><div class="cat-card-count">3 opciones</div></div>
+      <div class="cat-card-arrow">→</div>
+    </div>
+    <div class="cat-card" data-cat="sudados" onclick="irAPlatos('sudados')">
+      <div class="cat-card-bg"></div><div class="cat-card-glow"></div>
+      <div class="cat-card-content"><span class="cat-card-icon">🍗</span><div class="cat-card-name">Sudados</div><div class="cat-card-count">3 opciones</div></div>
+      <div class="cat-card-arrow">→</div>
+    </div>
+    <div class="cat-card" data-cat="acompañamientos" onclick="irAPlatos('acompañamientos')">
+      <div class="cat-card-bg"></div><div class="cat-card-glow"></div>
+      <div class="cat-card-content"><span class="cat-card-icon">🥗</span><div class="cat-card-name">Acompañamientos</div><div class="cat-card-count">5 opciones</div></div>
+      <div class="cat-card-arrow">→</div>
+    </div>
+    <div class="cat-card" data-cat="infantil" onclick="irAPlatos('infantil')">
+      <div class="cat-card-bg"></div><div class="cat-card-glow"></div>
+      <div class="cat-card-content"><span class="cat-card-icon">🧒</span><div class="cat-card-name">Menú Infantil</div><div class="cat-card-count">3 opciones</div></div>
+      <div class="cat-card-arrow">→</div>
+    </div>
+    <div class="cat-card" data-cat="bebidasCalientes" onclick="irAPlatos('bebidasCalientes')">
+      <div class="cat-card-bg"></div><div class="cat-card-glow"></div>
+      <div class="cat-card-content"><span class="cat-card-icon">☕</span><div class="cat-card-name">Bebidas Calientes</div><div class="cat-card-count">10 opciones</div></div>
+      <div class="cat-card-arrow">→</div>
+    </div>
+    <div class="cat-card" data-cat="bebidas" onclick="irAPlatos('bebidas')">
+      <div class="cat-card-bg"></div><div class="cat-card-glow"></div>
+      <div class="cat-card-content"><span class="cat-card-icon">🍹</span><div class="cat-card-name">Bebidas Frías</div><div class="cat-card-count">13 opciones</div></div>
+      <div class="cat-card-arrow">→</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ VISTA 3: PLATOS ══ -->
+<div id="vista-platos">
+  <div class="platos-header">
+    <button class="platos-back" onclick="irACategorias()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Categorías
+    </button>
+    <p class="platos-cat-label" id="platos-label">Nuestra Carta</p>
+    <h2 class="platos-title" id="platos-titulo">Platos</h2>
+    <div class="platos-divider"></div>
+  </div>
+  <div class="platos-body">
+    <div class="platos-grid" id="platos-grid"></div>
+  </div>
+</div>
+
+<!-- ══ BOTÓN FLOTANTE ══ -->
+<button class="fab" id="fab-categorias" onclick="irACategorias()">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <path d="M19 12H5M12 19l-7-7 7-7"/>
+  </svg>
+  Categorías
+</button>
+
+<script>
+const menu = {
+  desayunos: {
+    titulo:'Desayunos', emoji:'🍳', label:'Para empezar el día',
+    platos:[
+      {nombre:'Calentado Sencillo',precio:'$20.000',img:'img/calentao.jpg',emoji:'🍳',desc:'Clásico calentado de la casa'},
+      {nombre:'Calentado Especial',precio:'$27.000',img:'img/calentao_esp.jpg',emoji:'🍳',desc:'Calentado especial de la casa'},
+      {nombre:'Huevos al Gusto',precio:'$11.500',img:'img/huevos.jpg',emoji:'🥚',desc:'Revueltos, fritos o pericos'},
+      {nombre:'Plato de Chorizo',precio:'$28.000',img:'img/chorizo.jpg',emoji:'🌭',desc:'Chorizo acompañado al gusto'},
+      {nombre:'Caldo de Costilla',precio:'$22.000',img:'img/caldo_costilla.jpg',emoji:'🥣',desc:'Caldo reconfortante de costilla'},
+      {nombre:'Consomé',precio:'$16.000',img:'img/consome.jpg',emoji:'🥣',desc:'Caldo ligero y sabroso'},
+      {nombre:'Arepa con Carne de Res y Queso',precio:'$24.000',img:'img/arepa_res.jpg',emoji:'🫓',desc:'Arepa con carne de res y queso'},
+      {nombre:'Arepa con Carne de Cerdo y Queso',precio:'$24.000',img:'img/arepa_cerdo.jpg',emoji:'🫓',desc:'Arepa con carne de cerdo y queso'},
+      {nombre:'Arepa con Pollo y Queso',precio:'$23.000',img:'img/arepa_pollo.jpg',emoji:'🫓',desc:'Arepa con pollo y queso'},
+      {nombre:'Arepa con Queso',precio:'$10.000',img:'img/arepa_queso.jpg',emoji:'🫓',desc:'Arepa sencilla con queso'},
+    ]
+  },
+  parrilla: {
+    titulo:'Parrilla', emoji:'🥩', label:'Fuego y sabor',
+    platos:[
+      {nombre:'Baby Beef',precio:'$49.900',img:'img/babybeef.jpg',emoji:'🥩',desc:'Corte tierno a la brasa'},
+      {nombre:'Medio Baby Beef',precio:'$37.000',img:'img/medio_baby.jpg',emoji:'🥩',desc:'Porción media de baby beef'},
+      {nombre:'Lengua Asada',precio:'$46.000',img:'img/lengua.jpg',emoji:'🥩',desc:'Lengua de res asada a la parrilla'},
+      {nombre:'Sobrebarriga Asada',precio:'$45.000',img:'img/sobrebarriga.jpg',emoji:'🥩',desc:'Sobrebarriga jugosa a la brasa'},
+      {nombre:'Lomo de Cerdo',precio:'$39.000',img:'img/lomo.jpg',emoji:'🍖',desc:'Jugoso lomo de cerdo al carbón'},
+      {nombre:'Costilla Tradicional',precio:'$45.000',img:'img/costilla.jpg',emoji:'🍖',desc:'Costilla clásica a la parrilla'},
+      {nombre:'Costilla en Salsa BBQ',precio:'$48.000',img:'img/costilla_bbq.jpg',emoji:'🍖',desc:'Costilla bañada en salsa BBQ'},
+    ]
+  },
+  tipicos: {
+    titulo:'Platos Típicos', emoji:'🍲', label:'Sabor colombiano',
+    platos:[
+      {nombre:'Bandeja Paisa',precio:'$49.500',img:'img/bandeja.jpg',emoji:'🫘',desc:'Fríjoles, chicharrón, arroz, carne, chorizo, morcilla, aguacate y arepa'},
+      {nombre:'Media Bandeja Paisa',precio:'$40.500',img:'img/media_bandeja.jpg',emoji:'🫘',desc:'Versión media de la bandeja paisa'},
+      {nombre:'Sobre Barriga Criolla',precio:'$48.000',img:'img/sobrebarriga_criolla.jpg',emoji:'🥩',desc:'Sobrebarriga en salsa criolla'},
+      {nombre:'Lengua Criolla',precio:'$48.000',img:'img/lengua_criolla.jpg',emoji:'🥩',desc:'Lengua de res en salsa criolla'},
+      {nombre:'Frijolada Especial',precio:'$37.500',img:'img/frijolada.jpg',emoji:'🫘',desc:'Molida, asada o desmechada con fríjoles'},
+      {nombre:'Chicharrón',precio:'$37.500',img:'img/chicharron.jpg',emoji:'🍖',desc:'Chicharrón crocante y dorado'},
+      {nombre:'Chuleta de Cerdo o de Pollo',precio:'$39.500',img:'img/chuleta.jpg',emoji:'🍗',desc:'Chuleta de cerdo o de pollo al gusto'},
+      {nombre:'Bisteck a Caballo',precio:'$49.000',img:'img/bisteck.jpg',emoji:'🥩',desc:'Bisteck con huevo encima'},
+      {nombre:'Medio Bisteck a Caballo',precio:'$39.000',img:'img/medio_bisteck.jpg',emoji:'🥩',desc:'Porción media de bisteck a caballo'},
+      {nombre:'Cazuela Paraíso',precio:'$45.000',img:'img/cazuela.jpg',emoji:'🥘',desc:'Cazuela especial de la casa'},
+      {nombre:'Sancocho',precio:'$41.000',img:'img/sancocho.jpg',emoji:'🍲',desc:'Papa, yuca, plátano y carne'},
+      {nombre:'Ajiaco',precio:'$39.000',img:'img/ajiaco.jpg',emoji:'🥘',desc:'Solo domingos y festivos'},
+    ]
+  },
+  pescados: {
+    titulo:'Pescados', emoji:'🐟', label:'Del río a tu mesa',
+    platos:[
+      {nombre:'Trucha Asada',precio:'$42.000',img:'img/trucha.jpg',emoji:'🐟',desc:'Trucha fresca asada'},
+      {nombre:'Trucha Especial',precio:'$46.000',img:'img/trucha_esp.jpg',emoji:'🐟',desc:'Trucha al ajillo, en salsa criolla o en salsa de champiñones'},
+      {nombre:'Mojarra Frita',precio:'$43.000',img:'img/mojarra.jpg',emoji:'🐠',desc:'Mojarra entera frita, dorada y crujiente'},
+      {nombre:'Salmon Grillet',precio:'$52.000',img:'img/salmon.jpg',emoji:'🐠',desc:'Salmón a la plancha'},
+      {nombre:'Salmon en Salsa de Champiñones',precio:'$56.000',img:'img/salmon_champ.jpg',emoji:'🐠',desc:'Salmón bañado en deliciosa salsa de champiñones'},
+    ]
+  },
+  entradas: {
+    titulo:'Entradas', emoji:'🌮', label:'Para abrir el apetito',
+    platos:[
+      {nombre:'Plato de Chorizo',precio:'$28.000',img:'img/chorizo.jpg',emoji:'🌭',desc:'Chorizo asado con acompañamiento'},
+      {nombre:'Plato de Chicharro',precio:'$30.000',img:'img/chicharro.jpg',emoji:'🍖',desc:'Chicharro crujiente'},
+      {nombre:'Plato de Chunchulla',precio:'$30.000',img:'img/chunchulla.jpg',emoji:'🍖',desc:'Chunchulla asada'},
+      {nombre:'Plato de Rellena',precio:'$27.000',img:'img/rellena.jpg',emoji:'🍖',desc:'Morcilla / rellena asada'},
+      {nombre:'Patacón con Hogao',precio:'$15.000',img:'img/patacon.jpg',emoji:'🟡',desc:'Patacón verde frito con hogao casero'},
+      {nombre:'Arepitas Fritas con Hogao',precio:'$15.000',img:'img/arepitas.jpg',emoji:'🫓',desc:'Pequeñas arepas fritas con hogao'},
+    ]
+  },
+  compartir: {
+    titulo:'Para Compartir', emoji:'🫂', label:'Lo mejor en grupo',
+    platos:[
+      {nombre:'Picada Paraíso — 4 personas',precio:'$98.000',img:'img/picada.jpg',emoji:'🥩',desc:'Gran picada para 4 personas con carnes, chorizos y más'},
+      {nombre:'Media Picada Paraíso — 2 personas',precio:'$69.000',img:'img/media_picada.jpg',emoji:'🥩',desc:'Picada para 2 personas ideal para compartir'},
+    ]
+  },
+  sopas: {
+    titulo:'Sopas', emoji:'🥣', label:'Caldos y sopas',
+    platos:[
+      {nombre:'Porción de Sancocho',precio:'$11.000',img:'img/sancocho.jpg',emoji:'🍲',desc:'Porción de sancocho casero'},
+      {nombre:'Porción de Consomé',precio:'$11.000',img:'img/consome.jpg',emoji:'🥣',desc:'Caldo de consomé casero'},
+      {nombre:'Porción de Ajiaco',precio:'$11.000',img:'img/ajiaco.jpg',emoji:'🥘',desc:'Solo domingos y festivos'},
+    ]
+  },
+  sudados: {
+    titulo:'Sudados', emoji:'🍗', label:'Jugosos y tiernos',
+    platos:[
+      {nombre:'Sudado de Pollo',precio:'$35.000',img:'img/sudado_pollo.jpg',emoji:'🍗',desc:'Pollo sudado en su punto'},
+      {nombre:'Sudado de Morrillo',precio:'$41.000',img:'img/sudado_morrillo.jpg',emoji:'🥩',desc:'Morrillo tierno sudado'},
+      {nombre:'Sudado Mixto Pollo-Carne',precio:'$37.000',img:'img/sudado_mixto.jpg',emoji:'🍗',desc:'Mezcla de pollo y carne sudados'},
+    ]
+  },
+  'acompañamientos': {
+    titulo:'Acompañamientos', emoji:'🥗', label:'Para completar tu plato',
+    platos:[
+      {nombre:'Porción de Arroz',precio:'$4.000',img:'img/arroz.jpg',emoji:'🍚',desc:'Arroz blanco'},
+      {nombre:'Porción de Aguacate',precio:'$5.000',img:'img/aguacate.jpg',emoji:'🥑',desc:'Aguacate fresco'},
+      {nombre:'Patacón con Hogao',precio:'$7.000',img:'img/patacon.jpg',emoji:'🟡',desc:'Patacón verde con hogao'},
+      {nombre:'Porción de Tajada Madura',precio:'$5.500',img:'img/tajada.jpg',emoji:'🍌',desc:'Plátano maduro frito'},
+      {nombre:'Papa a la Francesa',precio:'$9.000',img:'img/papas.jpg',emoji:'🍟',desc:'Papas fritas crujientes'},
+    ]
+  },
+  infantil: {
+    titulo:'Menú Infantil', emoji:'🧒', label:'Para los más pequeños',
+    platos:[
+      {nombre:'Pollo',precio:'$24.000',img:'img/pollo_inf.jpg',emoji:'🍗',desc:'Pechuga de pollo para niños'},
+      {nombre:'Chuleta de Pollo o de Cerdo',precio:'$25.000',img:'img/chuleta_inf.jpg',emoji:'🍗',desc:'Chuleta de pollo o de cerdo'},
+      {nombre:'Fríjoles, Arroz y Huevo',precio:'$18.000',img:'img/frijoles_inf.jpg',emoji:'🍳',desc:'Plato completo con fríjoles, arroz y huevo'},
+    ]
+  },
+  bebidasCalientes: {
+    titulo:'Bebidas Calientes', emoji:'☕', label:'Para calentar el alma',
+    platos:[
+      {nombre:'Aguapanela',precio:'$3.500',img:'img/aguapanela.jpg',emoji:'☕',desc:'Aguapanela caliente'},
+      {nombre:'Aguapanela con Queso',precio:'$10.000',img:'img/aguapanela_q.jpg',emoji:'☕',desc:'Aguapanela con trozo de queso fresco'},
+      {nombre:'Aguapanela con Leche',precio:'$4.500',img:'img/aguapanela_l.jpg',emoji:'🥛',desc:'Aguapanela mezclada con leche'},
+      {nombre:'Café con Leche',precio:'$5.000',img:'img/cafe_leche.jpg',emoji:'☕',desc:'Café suave con leche'},
+      {nombre:'Tinto',precio:'$4.000',img:'img/tinto.jpg',emoji:'☕',desc:'Tinto negro recién hecho'},
+      {nombre:'Chaqueta',precio:'$4.000',img:'img/chaqueta.jpg',emoji:'🍫',desc:'Bebida de maíz caliente'},
+      {nombre:'Chocolate en Agua',precio:'$4.500',img:'img/chocolate_a.jpg',emoji:'🍫',desc:'Chocolate preparado en agua'},
+      {nombre:'Chocolate en Leche',precio:'$5.000',img:'img/chocolate_l.jpg',emoji:'🍫',desc:'Chocolate caliente en leche'},
+      {nombre:'Chocolate con Queso',precio:'$13.000',img:'img/chocolate_q.jpg',emoji:'🍫',desc:'Chocolate caliente con queso'},
+      {nombre:'Aromática',precio:'$4.000',img:'img/aromatica.jpg',emoji:'🍵',desc:'Aromática de hierbas naturales'},
+    ]
+  },
+  bebidas: {
+    titulo:'Bebidas Frías', emoji:'🍹', label:'Para refrescarte',
+    platos:[
+      {nombre:'Jugo de Naranja',precio:'$8.000',img:'img/naranja.jpg',emoji:'🍊',desc:'Jugo natural de naranja'},
+      {nombre:'Gaseosa',precio:'$5.000',img:'img/gaseosa.jpg',emoji:'🥤',desc:'Gaseosa fría'},
+      {nombre:'Limonada Tradicional',precio:'$7.500',img:'img/limonada.jpg',emoji:'🍋',desc:'Limonada clásica'},
+      {nombre:'Limonada Especial',precio:'$10.000',img:'img/limonada_esp.jpg',emoji:'🍋',desc:'Limonada de coco o panela'},
+      {nombre:'Jugos en Agua — Coco, Hierbabuena y Cereza',precio:'$10.000',img:'img/jugo_agua.jpg',emoji:'🥤',desc:'Coco, hierbabuena o cereza en agua'},
+      {nombre:'Jugos en Agua — Maracuyá, Mango, Guanábana, Mora, Fresa, Lulo',precio:'$8.000',img:'img/jugo.jpg',emoji:'🥤',desc:'Variedad de frutas tropicales en agua'},
+      {nombre:'Mango Biche',precio:'$8.000',img:'img/mango_biche.jpg',emoji:'🥭',desc:'Mango biche fresco'},
+      {nombre:'Jugos en Leche',precio:'$10.000',img:'img/jugo_leche.jpg',emoji:'🥛',desc:'Maracuyá, mango, guanábana, mora, fresa, lulo'},
+      {nombre:'Agua con Gas',precio:'$5.000',img:'img/agua_gas.jpg',emoji:'💧',desc:'Agua con gas fría'},
+      {nombre:'Agua sin Gas',precio:'$5.000',img:'img/agua.jpg',emoji:'💧',desc:'Agua natural sin gas'},
+      {nombre:'Mazamorra',precio:'$8.000',img:'img/mazamorra.jpg',emoji:'🥛',desc:'Mazamorra antioqueña'},
+      {nombre:'Cerveza Nacional',precio:'$8.000',img:'img/cerveza.jpg',emoji:'🍺',desc:'Cerveza colombiana fría'},
+      {nombre:'Cerveza Importada',precio:'$12.000',img:'img/cerveza_imp.jpg',emoji:'🍺',desc:'Cerveza importada fría'},
+    ]
+  }
+};
+
+const vistas = ['vista-hero','vista-categorias','vista-platos'];
+
+const fab=document.getElementById('fab-categorias');
+
+function mostrar(id){
+  vistas.forEach(v=>{
+    const el=document.getElementById(v);
+    el.style.display='none';
+    el.classList.remove('vista-enter');
+  });
+  const t=document.getElementById(id);
+  t.style.display='block';
+  requestAnimationFrame(()=>t.classList.add('vista-enter'));
+  window.scrollTo({top:0,behavior:'smooth'});
+  // Mostrar FAB solo en vista de platos
+  if(id==='vista-platos'){
+    setTimeout(()=>fab.classList.add('visible'),400);
+  } else {
+    fab.classList.remove('visible');
+  }
+}
+
+function irAHero(){mostrar('vista-hero')}
+function irACategorias(){mostrar('vista-categorias')}
+
+function irAPlatos(cat){
+  const data=menu[cat];
+  if(!data)return;
+  document.getElementById('platos-label').textContent=data.label;
+  document.getElementById('platos-titulo').textContent=data.titulo;
+  const grid=document.getElementById('platos-grid');
+  grid.innerHTML=data.platos.map((p,i)=>`
+    <div class="plato-card" style="animation-delay:${i*.07}s">
+      <div class="plato-img-wrap">
+        <img src="${p.img}" alt="${p.nombre}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="plato-placeholder">${p.emoji}</div>
+        <div class="plato-badge">${data.emoji} ${data.titulo}</div>
+      </div>
+      <div class="plato-info">
+        <div class="plato-nombre">${p.nombre}</div>
+        <div class="plato-desc">${p.desc}</div>
+        <div class="plato-footer">
+          <div class="plato-precio">${p.precio}</div>
+          <button class="plato-pedir" title="Me interesa">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  mostrar('vista-platos');
+}
+</script>
+</body>
+</html>
